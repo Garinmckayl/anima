@@ -2,6 +2,8 @@
 
 **Ask Claude for a biology figure. Get an interactive, sourced, isometric one.**
 
+<h3><b>Help anima become bigger https://pledgeswarm.com/p/anima-00f5 </b></h3>
+
 <p>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/Garinmckayl/anima"></a>
   <a href="https://github.com/Garinmckayl/anima/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Garinmckayl/anima/ci.yml?branch=main&label=CI"></a>
