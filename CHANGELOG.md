@@ -12,6 +12,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### Changed
 
+- Added a Community extensions section to `README.md` featuring [Anima Pub](https://github.com/stdecker/anima-pub).
 - Updated `SKILL.md`, `README.md`, `CONTRIBUTING.md`, and `index.html` to document the `.ani` format, `sunflower-bend`, and `anilogy.gg` (replacing the old `anima.arcumet.com` links), and fixed the unlinked `semaglutide-glp1` README thumbnail and shorts heading count.
 
 ## [0.1.0] - 2026-10-13

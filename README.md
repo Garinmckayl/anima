@@ -138,6 +138,12 @@ These are educational figures. They are not medical advice, not a validated anat
 
 If you or someone you know is struggling with substance use, a local health service or helpline can help.
 
+## Community extensions
+
+Independent projects built on top of Anima:
+
+- **[Anima Pub](https://github.com/stdecker/anima-pub)** by Stephen Decker, Ph.D. (University of Utah) — publication-focused extension adding 295 dark/light icons (organs, cells, people, human studies, lab equipment), scaled protein drawings from any PDB ID, manuscript-to-figure planning, Bioicons/Reactome search with automatic credits, and SVG / 300 DPI PNG / GIF export.
+
 ## Contribute
 
 Anima grows by figures. If a subject you know well is missing, [request it](https://github.com/Garinmckayl/anima/issues/new?template=figure_request.yml) or send a pull request with one. Issues labelled [good first issue](https://github.com/Garinmckayl/anima/labels/good%20first%20issue) are a place to start, and [`CONTRIBUTING.md`](CONTRIBUTING.md) lists every check.
