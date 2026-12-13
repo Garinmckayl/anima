@@ -108,6 +108,14 @@ Each `build.mjs` imports the kit from `kit/` and writes standalone pages next to
 
 Record a demo of your own figures with `scripts/make-demo.mjs` (needs Chrome and ffmpeg), and check a page with `scripts/capture.mjs`, `scripts/drive.mjs` and `scripts/lines.mjs`. [`CONTRIBUTING.md`](CONTRIBUTING.md) lists every check.
 
+To use a figure in a paper or on a slide, export it with `scripts/export-pub.mjs`. It takes a `-light.html` page or an `.ani` file and writes a clean light-theme SVG and a 300 DPI PNG to `exports/`. The PNG comes from Inkscape if it's installed, otherwise from headless Chrome, Chromium or Edge.
+
+```sh
+node scripts/export-pub.mjs examples/crispr-cas9/crispr-cas9-light.html
+```
+
+`--dpi 600` changes the resolution, `--transparent` leaves the background clear for slides, `--out <dir>` saves somewhere else, and `--video demo.mp4` also turns a recording into a palette-optimized GIF (needs ffmpeg).
+
 ## The `.ani` format (draft 0.1)
 
 [`ani/`](ani) holds the open-source specification and reference implementation of `.ani`, a JSON scientific document format that separates biology, evidence/review tracking, declarative behavior and scene graphics into explicit layers. It has no dependency on any hosted product—anyone can validate, hash-patch, audit evidence staleness, render SVG or export a standalone interactive HTML page locally:
