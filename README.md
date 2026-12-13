@@ -108,6 +108,16 @@ Each `build.mjs` imports the kit from `kit/` and writes standalone pages next to
 
 Record a demo of your own figures with `scripts/make-demo.mjs` (needs Chrome and ffmpeg), and check a page with `scripts/capture.mjs`, `scripts/drive.mjs` and `scripts/lines.mjs`. [`CONTRIBUTING.md`](CONTRIBUTING.md) lists every check.
 
+To draw a real protein, give `scripts/fetch-protein.mjs` its Protein Data Bank ID. It downloads the structure from RCSB, takes the membrane position from [OPM](https://opm.phar.umich.edu) for membrane proteins, traces the surface in one of six views, and adds the outline to `kit/pdb-shapes.mjs` at one shared scale (angstroms), so proteins drawn this way compare by size. It also writes light and dark SVGs to `exports/proteins/`.
+
+```sh
+node scripts/fetch-protein.mjs --search "aquaporin 2"     # find an ID
+node scripts/fetch-protein.mjs 4NEF --preview             # compare the six views
+node scripts/fetch-protein.mjs 4NEF --as aquaporin-2 --view 2
+```
+
+Place it in a figure with `proteinShape({ name: "aquaporin-2", x, y, scale })` from `kit/proteins.mjs`. Only the ID or the search words leave your machine, and bound drugs, lipids, ions, water and sugars are not drawn. Cite the PDB entry you use.
+
 ## The `.ani` format (draft 0.1)
 
 [`ani/`](ani) holds the open-source specification and reference implementation of `.ani`, a JSON scientific document format that separates biology, evidence/review tracking, declarative behavior and scene graphics into explicit layers. It has no dependency on any hosted product—anyone can validate, hash-patch, audit evidence staleness, render SVG or export a standalone interactive HTML page locally:
