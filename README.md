@@ -117,6 +117,13 @@ node scripts/fetch-protein.mjs 4NEF --as aquaporin-2 --view 2
 ```
 
 Place it in a figure with `proteinShape({ name: "aquaporin-2", x, y, scale })` from `kit/proteins.mjs`. Only the ID or the search words leave your machine, and bound drugs, lipids, ions, water and sugars are not drawn. Cite the PDB entry you use.
+To use a figure in a paper or on a slide, export it with `scripts/export-pub.mjs`. It takes a `-light.html` page or an `.ani` file and writes a clean light-theme SVG and a 300 DPI PNG to `exports/`. The PNG comes from Inkscape if it's installed, otherwise from headless Chrome, Chromium or Edge.
+
+```sh
+node scripts/export-pub.mjs examples/crispr-cas9/crispr-cas9-light.html
+```
+
+`--dpi 600` changes the resolution, `--transparent` leaves the background clear for slides, `--out <dir>` saves somewhere else, and `--video demo.mp4` also turns a recording into a palette-optimized GIF (needs ffmpeg).
 
 ## The `.ani` format (draft 0.1)
 
