@@ -5,6 +5,8 @@ npm-debug.log*
 .env
 .env.*
 shots/
+assets/.pdb-cache/
+exports/proteins/
 audit.txt
 /capture.png
 .scratch/
