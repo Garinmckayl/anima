@@ -6,6 +6,7 @@ npm-debug.log*
 .env.*
 shots/
 assets/.pdb-cache/
+assets/.ontology-cache.json
 exports/proteins/
 audit.txt
 /capture.png
