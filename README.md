@@ -125,6 +125,16 @@ node scripts/export-pub.mjs examples/crispr-cas9/crispr-cas9-light.html
 
 `--dpi 600` changes the resolution, `--transparent` leaves the background clear for slides, `--out <dir>` saves somewhere else, and `--video demo.mp4` also turns a recording into a palette-optimized GIF (needs ffmpeg).
 
+For ready-made biology icons (444 light/dark SVG drawings spanning people, organs, cells, skeletal/cardiac/smooth muscle, human physiology systems, kidney/nephron, mitochondria, small molecules, lab equipment and clinical studies — built from plain SVG paths, clipPaths and gradients so every export stays editable in PowerPoint and Illustrator), search or build the library with:
+
+```sh
+node scripts/find-icon.mjs "cross-bridge"   # search by name, tag or synonym
+node scripts/icons.mjs --check              # validate all 444 icons and molecular formulas
+node scripts/icons.mjs                      # write light/dark SVGs + searchable exports/icons/index.html
+```
+
+Place any icon in a figure with `icon("muscle", { x, y, size, theme })` or export one with `iconSvg("brain-lobes", { theme })` from `kit/icons/index.mjs`.
+
 ## The `.ani` format (draft 0.1)
 
 [`ani/`](ani) holds the open-source specification and reference implementation of `.ani`, a JSON scientific document format that separates biology, evidence/review tracking, declarative behavior and scene graphics into explicit layers. It has no dependency on any hosted product—anyone can validate, hash-patch, audit evidence staleness, render SVG or export a standalone interactive HTML page locally:
