@@ -80,4 +80,20 @@ assert.ok(Math.abs(traced.box[2] - traced.box[0] - 65.2) < 1);
 const { PDB_SHAPES, proteinShape, proteinSvg } = await import("./proteins.mjs");
 for (const name of Object.keys(PDB_SHAPES)) { assert.match(proteinShape({ name }).svg, /data-pdb=/); for (const theme of ["light", "dark"]) assert.match(proteinSvg(name, { theme }), /^<svg [^>]*viewBox=/); }
 
+// Icon library: every icon renders cleanly in both themes without NaN/undefined/CSS vars, and formulas match.
+const { ICONS, icon, iconSvg } = await import("./icons/index.mjs");
+const { MOLECULES, formulaOf } = await import("./icons/molecules.mjs");
+const seenIds = new Set();
+for (const [key, m] of Object.entries(MOLECULES)) assert.equal(formulaOf(key), m.formula, `${key} formula mismatch`);
+for (const it of ICONS) {
+  assert.ok(!seenIds.has(it.id), `duplicate icon id: ${it.id}`);
+  seenIds.add(it.id);
+  for (const theme of ["light", "dark"]) {
+    const svg = iconSvg(it.id, { theme });
+    assert.match(svg, /^<svg [^>]*viewBox=/);
+    assert.ok(!/NaN|undefined|var\(|Infinity/.test(svg), `bad value in ${it.id} (${theme})`);
+  }
+}
+assert.match(icon("muscle", { x: 10, y: 20, size: 120 }).svg, /data-icon="muscle"/);
+
 console.log("biology kit smoke checks passed");
