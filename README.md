@@ -1,5 +1,9 @@
 # Anima
 
+> **Prefer a browser to the command line? [Create your first figure on Anilogy →](https://anilogy.gg/)**
+>
+> Describe a mechanism or paste an abstract. Explore the result interactively, with no CLI or installation.
+
 **Ask Claude for a biology figure. Get an interactive, sourced, isometric one.**
 
 <h3><b>Help anima become bigger https://pledgeswarm.com/p/anima-00f5 </b></h3>
